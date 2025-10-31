@@ -1,6 +1,4 @@
-# =========================================================
-# EN3150 A03 – STEPS 13-19 (transfer-learning) - CORRECTED
-# =========================================================
+
 import os
 import json
 import warnings
@@ -24,7 +22,7 @@ tf.get_logger().setLevel("ERROR")
 # ------------------------------
 # 1. Paths & constants
 # ------------------------------
-DATA_ROOT = r"C:/Users/ASUS/Downloads/Jute_Pest_Dataset"   # change if needed
+DATA_ROOT = r"C:/Users/ASUS/Downloads/Jute_Pest_Dataset"  #data set path
 OUT_DIR = Path("submission_files")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -34,12 +32,12 @@ AUTOTUNE = tf.data.AUTOTUNE
 EPOCHS = 20
 SEED = 42
 
-# Reproducibility (best-effort)
+# Reproducibility 
 tf.random.set_seed(SEED)
 np.random.seed(SEED)
 
 # ------------------------------
-# 2. Load the three splits (same as your custom CNN)
+# 2. Load the three splits
 # ------------------------------
 train_ds = tf.keras.utils.image_dataset_from_directory(
     f"{DATA_ROOT}/train", image_size=IMG_SIZE, batch_size=BATCH_SIZE, shuffle=True, seed=SEED, label_mode='int'
@@ -57,8 +55,6 @@ print(f"\nClasses ({n_classes}): {class_names}\n")
 
 # ------------------------------
 # 3. Normalisation functions
-#    - custom model expects 0-1 normalization
-#    - pretrained nets expect their own preprocess_input
 # ------------------------------
 def norm01_ds(ds):
     return ds.map(lambda x, y: (tf.cast(x, tf.float32) / 255.0, y),
@@ -91,7 +87,7 @@ val_vgg = preprocess_for_vgg(val_ds)
 test_vgg = preprocess_for_vgg(test_ds)
 
 # ------------------------------
-# 4. Load your already-trained custom CNN
+# 4. Load already-trained custom CNN
 # ------------------------------
 custom_path = "custom_cnn_jute.h5"
 if not os.path.exists(custom_path):
@@ -217,7 +213,7 @@ r_met = evaluate(resnet_model, test_resnet, "ResNet50")   # resnet expects resne
 v_met = evaluate(vgg_model, test_vgg, "VGG16")            # vgg expects vgg_preproc
 
 # ------------------------------
-# 7. Final comparison table (step 18)
+# 7. Final comparison table 
 # ------------------------------
 comp = pd.DataFrame({
     "Model": ["Custom CNN", "ResNet50 (fine-tuned)", "VGG16 (fine-tuned)"],
@@ -231,7 +227,7 @@ print("\n=== Model Comparison ===")
 print(comp)
 
 # ------------------------------
-# 8. Short text for the report (step 19)
+# 8. Details
 # ------------------------------
 txt = f"""
 EN3150 A03 – Transfer-Learning Summary

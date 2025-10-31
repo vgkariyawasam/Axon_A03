@@ -13,6 +13,8 @@ __pycache__/
 data/
 *.ckpt
 *.pth
+submission_files/
+tempCodeRunnerFile.py
 .venv/
 __pycache__/
 *.py[cod]
