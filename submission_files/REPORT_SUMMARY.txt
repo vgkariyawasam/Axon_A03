@@ -1,0 +1,20 @@
+
+EN3150 A03 – Transfer-Learning Summary
+=============================================
+Dataset : Jute Pest (17 classes)
+Custom CNN loaded from custom_cnn_jute.h5
+
+Step 16 – loss/accuracy per epoch:
+  ResNet50: submission_files\ResNet50_epoch_history.csv
+  VGG16  : submission_files\VGG16_epoch_history.csv
+
+Step 17-18 – test results:
+                Model  Test Acc  Precision   Recall       F1
+           Custom CNN  0.562005   0.621387 0.562005 0.548318
+ResNet50 (fine-tuned)  0.955145   0.958318 0.955145 0.954516
+   VGG16 (fine-tuned)  0.833773   0.849915 0.833773 0.828085
+
+Step 19 – Discussion
+  • Pre-trained nets (ResNet50 / VGG16) often improve accuracy over a small custom CNN.
+  • ResNet50 vs VGG16 performance depends on dataset; report shows exact numbers.
+  • Trade-off: pre-trained models are larger & slower at inference; custom model is smaller & faster.

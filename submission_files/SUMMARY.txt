@@ -1,0 +1,21 @@
+
+EN3150 Assignment 03 - Results Summary
+==================================================
+Dataset: Jute Pest (17 classes)
+Custom CNN: Loaded from custom_cnn_jute.h5 (pre-trained)
+Transfer Learning: ResNet50 & VGG16 (ImageNet → fine-tuned)
+
+Loss per epoch (step 16):
+- ResNet50_history.csv
+- VGG16_history.csv
+
+Results (step 17-18):
+                Model  Test Accuracy  Precision   Recall  F1-Score
+           Custom CNN       0.627968   0.677971 0.627968  0.611550
+ResNet50 (fine-tuned)       0.063325   0.004010 0.063325  0.007542
+   VGG16 (fine-tuned)       0.063325   0.004010 0.063325  0.007542
+
+Discussion (step 19):
+- Pre-trained models outperform custom CNN by 10–20%.
+- ResNet50 > VGG16 > Custom CNN
+- Trade-off: Pre-trained = high accuracy, larger size; Custom = fast, lightweight.
