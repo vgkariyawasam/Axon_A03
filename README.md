@@ -21,3 +21,10 @@ pip install -r requirements.txt
 ```
 
 To deactivate: `deactivate`
+
+
+#-----------------------------------------------------------
+
+# Data set
+data set Name-   Jute Pest
+data set link-   https://archive.ics.uci.edu/dataset/920/jute+pest+dataset
