@@ -1,9 +1,9 @@
-# 1️⃣ Import libraries
+# Import libraries
 import tensorflow as tf
 import matplotlib.pyplot as plt
 import numpy as np
 
-# 2️⃣ Load dataset
+# Load dataset
 train_ds = tf.keras.preprocessing.image_dataset_from_directory(
     "C:/Users/ASUS/Downloads/Jute_Pest_Dataset/train",
     image_size=(128, 128),
@@ -20,11 +20,11 @@ test_ds = tf.keras.preprocessing.image_dataset_from_directory(
     batch_size=32
 )
 
-# ✅ Save the class names BEFORE mapping/prefetching
+# Save the class names BEFORE mapping/prefetching
 class_names = train_ds.class_names
 print("Class labels:", class_names)
 
-# 3️⃣ Normalize + Prefetch
+# Normalize + Prefetch
 AUTOTUNE = tf.data.AUTOTUNE
 def normalize_img(image, label):
     return tf.cast(image, tf.float32) / 255.0, label
@@ -32,7 +32,7 @@ def normalize_img(image, label):
 train_ds = train_ds.map(normalize_img).cache().shuffle(1000).prefetch(buffer_size=AUTOTUNE)
 val_ds = val_ds.map(normalize_img).cache().prefetch(buffer_size=AUTOTUNE)
 test_ds = test_ds.map(normalize_img).cache().prefetch(buffer_size=AUTOTUNE)
-# 4️⃣ Build CNN model
+# Build CNN model
 model = tf.keras.Sequential([
     tf.keras.layers.Conv2D(32, (3,3), activation='relu', input_shape=(128, 128, 3)),
     tf.keras.layers.MaxPooling2D(2,2),
@@ -47,19 +47,23 @@ model = tf.keras.Sequential([
 
 ])
 
-# 5️⃣ Compile model
+# Compile model
 model.compile(optimizer='adam',
               loss='sparse_categorical_crossentropy',
               metrics=['accuracy'])
 
-# 6️⃣ Train model
+# Train model
 history = model.fit(
     train_ds,
     validation_data=val_ds,
     epochs=20
 )
 
-# 7️⃣ Plot accuracy and loss
+# ADD THIS LINE HERE (after training is done)
+model.save('custom_cnn_jute.h5')
+print("Custom model saved as 'custom_cnn_jute.h5'")
+
+# Plot accuracy and loss
 plt.plot(history.history['accuracy'], label='Train Accuracy')
 plt.plot(history.history['val_accuracy'], label='Val Accuracy')
 plt.legend()
@@ -72,6 +76,6 @@ plt.legend()
 plt.title('Loss vs Epochs')
 plt.show()
 
-# 8️⃣ Evaluate on test set
+# Evaluate on test set
 test_loss, test_acc = model.evaluate(test_ds)
 print(f"Test accuracy: {test_acc:.2f}")
